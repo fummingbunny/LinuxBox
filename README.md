@@ -48,7 +48,7 @@ For C/C++ builds and the automated CMake test mode, also install the compiler, M
 wsl.exe -d Debian -u root -- apt-get install -y build-essential cmake
 ```
 
-For **Quantum_Bit_Boss**, install both groups above plus SoftHSM2, OpenSSL 3 and their development headers.
+For **KeyGuardian-hsm-bridge**, install both groups above plus SoftHSM2, OpenSSL 3 and their development headers.
 
 ```powershell
 wsl.exe -d Debian -u root -- apt-get install -y softhsm2 libsofthsm2-dev openssl libssl-dev
@@ -90,15 +90,15 @@ Open a new empty session and run `ls -A /work`. The test file should be gone.
 
 ## 5. Work on a project
 
-Drag a single folder onto `LinuxBox.cmd` or pass its path in PowerShell. Quote paths containing spaces. For Quantum_Bit_Boss, put the separate project alongside LinuxBox as shown below to use the shortcut.
+Drag a single folder onto `LinuxBox.cmd` or pass its path in PowerShell. Quote paths containing spaces. For KeyGuardian-hsm-bridge, put the separate project alongside LinuxBox as shown below to use the shortcut.
 
 ```text
 D:\Agentic_Projects\
     LinuxBox\
         LinuxBox.cmd
         launch.sh
-        Quantum_Bit_Boss.cmd
-    Quantum_Bit_Boss\
+        KeyGuardian-hsm-bridge.cmd
+    KeyGuardian-hsm-bridge\
         CMakeLists.txt
         src\
         tests\
@@ -110,9 +110,9 @@ From the LinuxBox folder, choose one command per session.
 | --- | --- |
 | `.\LinuxBox.cmd` | Empty Bash shell |
 | `.\LinuxBox.cmd "D:\My Projects\Demo"` | Bash in a writable project copy |
-| `.\Quantum_Bit_Boss.cmd` | Open the sibling Quantum_Bit_Boss project |
-| `.\LinuxBox.cmd ..\Quantum_Bit_Boss check` | Check isolation with that project mounted |
-| `.\LinuxBox.cmd ..\Quantum_Bit_Boss test` | Configure, build with two jobs and run CTest |
+| `.\KeyGuardian-hsm-bridge.cmd` | Open the sibling KeyGuardian-hsm-bridge project |
+| `.\LinuxBox.cmd ..\KeyGuardian-hsm-bridge check` | Check isolation with that project mounted |
+| `.\LinuxBox.cmd ..\KeyGuardian-hsm-bridge test` | Configure, build with two jobs and run CTest |
 
 Test mode expects a CMake project with registered tests. It fails if no tests are found. To inspect the build before it disappears, open the project shell and run these Linux commands individually.
 
